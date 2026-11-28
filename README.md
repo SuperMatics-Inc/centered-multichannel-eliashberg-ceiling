@@ -1,4 +1,5 @@
 # Centered multichannel Eliashberg branches: a sqrt(341/250)/(2 pi) moment-norm ceiling
+Research record: [Centered multichannel Eliashberg branches: a √(341/250)/(2π) moment-norm ceiling](https://supermatics.io/research/centered-multichannel-eliashberg-ceiling).
 
 Davis Rens  
 SuperMatics Inc.  
