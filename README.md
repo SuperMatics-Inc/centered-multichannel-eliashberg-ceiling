@@ -1,4 +1,16 @@
 # Centered multichannel Eliashberg branches: a sqrt(341/250)/(2 pi) moment-norm ceiling
+
+**Plain-language summary.** This paper proves two upper bounds for the pairing instability in a specific linearised, centered, reciprocal multichannel model: one for each model and one for the class-wide supremum. The bounds depend on a norm of the retarded interaction and apply to finite channel sets with bounded, energy-dependent densities of states. They are mathematical bounds, not measured transition temperatures or predictions for a material. Whether the multichannel supremum reaches the scalar ceiling remains open.
+
+![Formula plot of the two model-class bounds; the inset magnifies their small separation near the upper endpoint.](paper/figures/bound-vs-rho.png)
+
+| Result | Conditions | Status | Location |
+|---|---|---|---|
+| $S_{\mathrm{cent}}\leq C_3$ | Centered multichannel class | proved | Theorem 1 |
+| $k_BT_{\mathrm{lin}}<C_*\sqrt{\rho}$ for each model | Same class, moment norm $\rho$ | proved | Theorem 1 |
+| Two exact covers at $d_3=3189/10000$ | Pairwise reserve inequality | certified | Finite-certificate appendix |
+| Whether the multichannel supremum equals $C_\infty$ | Coupled centered class | open | Comparison appendix |
+
 Research record: [Centered multichannel Eliashberg branches: a √(341/250)/(2π) moment-norm ceiling](https://supermatics.io/research/centered-multichannel-eliashberg-ceiling).
 
 Davis Rens  
@@ -38,7 +50,12 @@ The finite part of the argument is a rational covering of a compact rectangle in
 |---|---|
 | `paper/main.tex` | Manuscript source, 14 pages, with both DOI macros filled in. |
 | `paper/refs.bib` | The four cited records, each by DOI. |
-| `paper/main.pdf` | The built manuscript, byte-identical to the deposited PDF. |
+| `paper/main.pdf` | Built manuscript PDF, 14 pages. |
+| `paper/figures/channel-to-ceiling.pdf` | Vector schematic of the model-to-bound argument; source: `paper/figures/generate_figures.py`. |
+| `paper/figures/channel-to-ceiling.png` | Raster preview of the model-to-bound schematic. |
+| `paper/figures/bound-vs-rho.pdf` | Vector exact-formula plot of the two bounds; values and source are identified in Figure 2. |
+| `paper/figures/bound-vs-rho.png` | 1400 px raster export of the formula plot shown above. |
+| `paper/figures/generate_figures.py` | Rebuilds both manuscript figures and PNG exports from the stated formulas. |
 | `CLAIMS.md` | Claim by claim map to the proof records and to the checker lines. |
 | `records/aniso-close/RIGOR.md` | The written proof record of the version 2 result: the three-stage reserve, the exterior regions, the edge inequality and the open coupled question. |
 | `records/aniso-close/replay.py` | Primary cover: symmetric cover, 367 leaves, maximum depth 24, area 1, 43 head intervals. |

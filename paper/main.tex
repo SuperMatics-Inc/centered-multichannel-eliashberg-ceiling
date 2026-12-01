@@ -2,6 +2,8 @@
 \usepackage[margin=0.85in]{geometry}
 \linespread{0.97}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{array}
 \usepackage[hidelinks]{hyperref}
 \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
 \setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
@@ -41,7 +43,11 @@
   pdfkeywords={linearised Eliashberg theory, onset temperature, upper bound, computer-assisted proof}
 }
 \title{Centered multichannel Eliashberg branches:\\ a strict $\sqrt{341/250}/(2\pi)$ moment-norm ceiling}
-\author{Davis Rens\\SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\author{Davis Rens\\
+\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\
+% AFFILIATION: confirm with Davis at submission
+SuperMatics Inc.\\
+\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
 \date{November 2026}
 
 \begin{document}
@@ -51,32 +57,34 @@
 We prove an upper bound on the linear onset temperature of a reciprocal multichannel Eliashberg model whose channels carry different bounded, energy-dependent, even densities of states and a common retarded glue. The bound reads $k_BT_{\mathrm{lin}}<C\sqrt\rho$, where $\rho$ is the norm of the glue moment matrix. For the supremum over the class the constant is $\Cthree=\sqrt{6811/5000}/(2\pi)\approx0.1857550244$, and for every single model of the class the strict statement is $k_BT_{\mathrm{lin}}<\Cstar\sqrt\rho$ with $\Cstar=\sqrt{341/250}/(2\pi)\approx0.1858777115$, the exact slack at the reported temperature being the rational $9/6820$. Both numbers lie between the exact scalar constant $\Cinf\approx0.1827262478$ and the constants $\sqrt{683/500}/(2\pi)\approx0.1860139355$ and $\sqrt{41/30}/(2\pi)\approx0.1860593214$ of the preceding preprint, and both are certified by exact rational arithmetic. The supremum constant sits $0.066\%$ below the constant of the first version of this preprint and $1.66\%$ above $\Cinf$, and it sits $0.19\%$ above the floor $0.185411$ that the same edge-reserve method cannot go below. The gain comes from a reserve raised from $159/500$ to $3189/10000$, a three-stage cascade in which the two first tail modes are completed against all higher tail modes before they meet the head, and a minimisation over the exact rational tangent envelope in the inverse head weight at all pairwise crossings. The finite part of the argument is a covering of a compact rectangle in two variables by closed rational rectangles, carried out twice by independent programs with $367$ and $1036$ leaves and guarded by ten deliberately corrupted runs each. The next grid point of the reserve, $3190/10000$, is left unresolved. The result is an upper bound on a linear model onset temperature. It is not an exact transition temperature and it is not a measurement. The question whether the supremum over the class equals $\Cinf$ remains open.
 \end{abstract}
 
-\section{Introduction}
+\section{Overview}
 
-Linearised Eliashberg theory asks when a normal state first becomes unstable to pairing. One fixes the normal branch, takes the pairing interaction to be a retarded glue spectrum, and studies a quadratic form whose negative directions mark the temperatures at which a gap function can grow. A moment ceiling bounds the largest such temperature by a single number built from the glue, its moment norm $\rho$, with the electronic structure entering only through the height and the profile of the density of states. Such a ceiling is a theorem about a model class: it is not a bound on the transition temperature of any material, whose normal state, vertex corrections and competing orders lie outside the model, and nothing below should be read as a prediction about a compound or as a claim that any material is superconducting.
+Linearised Eliashberg theory asks when a normal state first becomes unstable to pairing; this paper gives an upper ceiling within a specified multichannel model, not the transition temperature of a real material. The class comprises finitely many reciprocal channels with bounded, energy-dependent even densities of states, a common nonnegative retarded glue, and a positive centered normal branch.
 
-For a single channel the ceiling is settled. For an arbitrary bounded energy-dependent density of states it was proved in~\cite{finite,predecessor} that $\kB\Tlin<\Cinf\sqrt{\rho}$ with $\Cinf=0.18272624777232952$, and that no smaller constant works for that class. Several coupled channels with different, energy-dependent densities of states are harder. The pairing term joining two channels carries the product of their density-of-states averages, while the normal term that opposes pairing in a given channel carries only that channel's own average. A narrow channel therefore weakens its own normal term and its pairing with a wide partner at the same rate, but leaves the wide channel's normal term untouched, so the balance that produces $\Cinf$ in one channel is not available channel by channel; controlling that coupling is the task.
+After normalising by the glue moment norm, the class-wide supremum is at most $C_3\approx0.185755$, while every model satisfies the strict bound $k_BT_{\mathrm{lin}}<C_*\sqrt{\rho}$ with $C_*\approx0.185878$. Whether the class supremum reaches its ceiling remains open.
 
-Three earlier preprints gave constants for this coupled problem, for nested classes of the same model and by the same edge-reserve method. The first~\cite{predecessor} obtained $U=\sqrt{6466219/3576050}/(2\pi)\approx0.2140146706$ on centered branches. The second~\cite{optimum} lowered this to $C_1=\sqrt{413/250}/(2\pi)\approx0.2045620904$ by an additive first-frequency comparison, and then to $C_{21}=\sqrt{377/250}/(2\pi)\approx0.1954433070$ by retaining twenty tail frequencies; both hold on the wider causal class of Section~\ref{sec:setting}, which contains the centered one. The third~\cite{finiteenergy} reached $\sqrt{41/30}/(2\pi)\approx0.1860593214$ on centered branches and $\sqrt{45/32}/(2\pi)\approx0.1887345454$ on a wider class of causal branches defined by Harnack inequalities alone, which is $1.82\%$ and $3.29\%$ above $\Cinf$.
+The argument combines pairwise stability reserves through the glue moment matrix; two separate programs check the finite rational coverings, while the analytic estimates remain mathematical proofs, not machine-checked statements. The result is not a measurement or material-specific prediction; it does not cover vertex corrections, competing orders, or branches outside the stated width cone.
 
-The present paper supersedes the first version of this preprint. It improves both constants of that version and leaves every constant of the other earlier preprints untouched. We prove
-\[
-S_{\mathrm{cent}}\ \le\ \Cthree=\frac{\sqrt{6811/5000}}{2\pi}\approx0.1857550244,
-\qquad
-\kB\Tlin\ <\ \Cstar\sqrt{\rho},\quad \Cstar=\frac{\sqrt{341/250}}{2\pi}\approx0.1858777115,
-\]
-where $S_{\mathrm{cent}}$ is the supremum of $\kB\Tlin/\sqrt{\rho}$ over the whole centered class at all finite glue energies. The first is a bound on a supremum and is not strict. The second is strict for every model of the class, and it is the statement one would quote; at $\tau=\Cstar\sqrt{\rho}$ the bare gap of the form equals the rational $9/6820$. The relative excess over $\Cinf$ falls from $1.80\%$ of~\cite{finiteenergy} and $1.72\%$ of the first version to $1.66\%$ for the supremum, and from $1.82\%$ and $1.73\%$ to $1.72\%$ for the strict statement. The gain over the first version is $0.07\%$ and it is small, and we do not disguise that. What makes it worth recording is that it is obtained where the method is close to its own ceiling, so the remaining gap to $\Cinf$ is mostly a gap the method cannot cross.
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}c>{\raggedright\arraybackslash}p{0.20\linewidth}@{}}
+\hline
+Result & Conditions & Status & Where \\
+\hline
+$S_{\mathrm{cent}}\le C_3$ & Centered class; finite channels and glue energies & proved & Theorem~\ref{thm:main} \\
+$k_BT_{\mathrm{lin}}<C_*\sqrt{\rho}$ for each model & Same class; moment norm $\rho$ & proved & Theorem~\ref{thm:main} \\
+Two rational covers at $d_3=3189/10000$ & 367 and 1036 leaves & certified & Appendix~\ref{sec:cert} \\
+Whether $S_{\mathrm{cent}}=C_\infty$ & Coupled centered class & open & Appendix~\ref{sec:compare} \\
+\hline
+\end{tabular}
+\caption{Main results and their status labels. The onset is a model quantity, not a measured transition temperature.}
+\label{tab:glance}
+\end{table}
 
-Four changes produce the gain. First, the reserve $d$, the fraction of the quadratic form each coordinate keeps unconditionally, rises from $159/500$ to $3189/10000$, and the infinite-tail budget, the cascade, the head estimate and the three exterior regions were recomputed and re-certified at the new value. Second, the cascade itself is deeper. The two first tail modes are now completed against the higher tail modes in two stages before they meet the head, where the first stage pairs each higher tail mode with the first tail mode and the second stage pairs it with the second; every gain is delivered to the head completion of its own frequency, with the head weight as the only divisor, and no gain is reused. A single exact identity, $S_{mk}^2-p_{mk}^2=4p_{mk}/(w_mw_k)$, expresses the first two stages and the head completion alike, so one monotonicity statement carries the whole cascade. Third, the covering is deeper: the primary tree needs $367$ leaves at depth $24$ and the independent tree $1036$ leaves at depth $13$, against $159$ and $466$ in the first version. Fourth, the strict statement is now read at the supremum constant itself. Since $\Cthree<\Cstar$, the bare slack at $\tau=\Cstar\sqrt\rho$ is the rational $9/6820$, and no second, larger constant has to be introduced to carry the strict bound.
-
-The method has a limit that we state at once. The edge-reserve argument of~\cite{finiteenergy} is subject to a floor: an inequality for one edge, valid for every weight sequence of the centered class at every energy and imbalance, cannot produce a constant below $0.185411$. That floor is a statement about the method, not a lower bound for $S_{\mathrm{cent}}$, and a proof that tied the weights to the masses would not be subject to it. The constant proved here, $0.1857550244$, lies above the floor by $0.19\%$, and the floor sits at the fraction $0.886$ of the interval $[\Cinf,\Cthree]$ measured from $\Cinf$: at most the upper $0.114$ of that interval is still reachable by a sharper version of the same edge inequality.
-
-Whether $S_{\mathrm{cent}}$ equals $\Cinf$ or lies strictly above it is not settled by any of this, and we do not conjecture an answer. What the paper does settle is the comparison at the level of constants: $\Cinf<\Cthree<\Cstar<\sqrt{683/500}/(2\pi)<\sqrt{41/30}/(2\pi)<\Ccaus<C_{21}<C_1<U$, a chain of strict inequalities between explicit numbers.
-
-\emph{Version 2 note.} This version supersedes the first version of this preprint and leaves both of its statements intact as weaker bounds. The reserve moves from $159/500$ to $3189/10000$, so the supremum bound moves from $\sqrt{341/250}/(2\pi)$ to $\Cthree=\sqrt{6811/5000}/(2\pi)$, a reduction of $0.066\%$, and the strict bound of the first version, $\Crep=\sqrt{6821/5000}/(2\pi)\approx0.1858913384$, is replaced by the strict bound at $\sqrt{341/250}/(2\pi)$ with slack $9/6820$. The cascade gains a second completion stage, the head criterion is evaluated at all pairwise crossings of the envelope lines, and the head intervals are verified to cover the head weight exactly once. The two coverings grow from $159$ and $466$ leaves to $367$ and $1036$ at depth caps $30$ and $16$, and the guarded runs from six per program to ten; four of the earlier rejected runs corrupted a guard rather than a production quantity, so they were replaced by runs that corrupt a production quantity and are not counted a second time. The analytic substance of Sections~\ref{sec:reduction} and~\ref{sec:weights} does not change. The next grid point of the reserve, $3190/10000$, exhausted the search budget and is unresolved, not rejected, and the answer to the question of Section~\ref{sec:compare} is unchanged.
-
-Section~\ref{sec:setting} fixes the model, the branch class and the notion of onset, and states the theorem. Section~\ref{sec:reduction} reduces it to one pair of channels at one energy by a positive-resolvent argument that also explains why the glue moment matrix need not be positive semidefinite. Section~\ref{sec:weights} proves the centered envelope and Section~\ref{sec:proof} the edge inequality case by case. Section~\ref{sec:cert} describes the finite certificate and its limits. Section~\ref{sec:compare} places the constants in a table and states the open question. Section~\ref{sec:repro} explains how to replay everything.
-
+\vspace{0.5em}
+\noindent\textbf{Reading guide.} Section~\ref{sec:setting} defines the model and states the theorem. The proof sketch and figures follow; the full analytic argument and exact certification are in Appendices~\ref{sec:reduction}--\ref{sec:repro}.
 \section{Setting and main result}\label{sec:setting}
 
 \subsection{The model and its normal branch}
@@ -155,6 +163,24 @@ Neither constant is claimed exact. The exact scalar constant is $\Cinf\approx0.1
 \end{remark}
 
 We attach four labels to the statements below. \emph{Proved} means a human-reviewed analytic argument combined with exact rational arithmetic that a machine has certified and that an independent program reproduces; nothing here is formalised. \emph{Certified} means the finite exact-arithmetic statement on its own, apart from the analysis that applies it. \emph{Numerical} means floating-point evidence with no enclosure. \emph{Open} means undecided. Theorem~\ref{thm:main} and Proposition~\ref{prop:edge} are proved in this sense, the reserve of Proposition~\ref{prop:edge} is additionally certified, the scan of Section~\ref{sec:compare} is numerical, and the equality $S_{\mathrm{cent}}=\Cinf$ is open.
+
+\noindent\textbf{Proof sketch.} Theorem~\ref{thm:main} follows from a uniform pairwise reserve and a positive-resolvent reduction that combines all reciprocal channels. The reserve gives the supremum ceiling, while the small exact gap $9/6820$ at the reported strict constant makes the per-model statement strict without assuming that the onset varies monotonically with temperature. The derivation of the pairwise estimate is in Appendix~\ref{sec:reduction}; the rational covering is in Appendix~\ref{sec:cert}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/channel-to-ceiling.pdf}
+\caption{Schematic proof route from reciprocal retarded channel coupling to the pairwise reserve and moment-norm ceiling. This is a model and argument diagram, not a diagram of an experimental material. Source: \texttt{paper/figures/generate\_figures.py}.}
+\label{fig:route}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/bound-vs-rho.pdf}
+\caption{Exact formula plot of the bounds in Theorem~\ref{thm:main}: the blue solid curve is $y=C_3\sqrt{x}$ and the orange dashed curve is $y=C_*\sqrt{x}$ for $x=\rho/\rho_0\in[0.01,1]$, with $C_3=\sqrt{6811/5000}/(2\pi)$, $C_*=\sqrt{341/250}/(2\pi)$ and arbitrary fixed $\rho_0>0$. The inset expands $x\in[0.999,1]$ with the vertical scale shown. It plots the bounds, not a measurement. Source formula: \texttt{paper/main.tex}, Theorem~\ref{thm:main}; generator: \texttt{paper/figures/generate\_figures.py}.}
+\label{fig:bound}
+\end{figure}
+
+\appendix
 
 \section{Reduction to an edge inequality}\label{sec:reduction}
 
