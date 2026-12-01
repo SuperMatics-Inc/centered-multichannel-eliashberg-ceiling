@@ -1,6 +1,6 @@
 # Centered multichannel Eliashberg branches: a sqrt(341/250)/(2 pi) moment-norm ceiling
 
-**Plain-language summary.** This paper proves two upper bounds for the pairing instability in a specific linearised, centered, reciprocal multichannel model: one for each model and one for the class-wide supremum. The bounds depend on a norm of the retarded interaction and apply to finite channel sets with bounded, energy-dependent densities of states. They are mathematical bounds, not measured transition temperatures or predictions for a material. Whether the multichannel supremum reaches the scalar ceiling remains open.
+**Plain-language summary.** This paper proves two upper bounds for the pairing instability in a specific linearised, centered, reciprocal multichannel model: one for each model and one for the class-wide supremum. The bounds depend on a norm of the retarded interaction and apply to finite channel sets with bounded, energy-dependent densities of states. They are mathematical bounds, not measured transition temperatures or predictions for a material. Whether the multichannel supremum equals the scalar constant $C_\infty$ remains open.
 
 ![Formula plot of the two model-class bounds; the inset magnifies their small separation near the upper endpoint.](paper/figures/bound-vs-rho.png)
 

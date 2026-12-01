@@ -72,7 +72,7 @@ def make_setup():
 
     box(ax, (0.10, 0.88), 2.05, 1.22, "Model class", "finite reciprocal channels\nbounded, even DOS\npositive centered branch", BLUE)
     box(ax, (2.67, 0.88), 2.05, 1.22, "Pairwise reserve", "\n".join((r"$B_r+\frac{1}{2}I_{xy}$", r"$\geq d_3 B_r$", r"$d_3=3189/10000$")), VERMILION)
-    box(ax, (5.24, 0.88), 2.05, 1.22, "Moment-norm ceiling", "\n".join((r"$\rho=\|\mathcal{M}\|$", r"$k_BT_{lin}<C_*\sqrt{\rho}$", r"$S_{cent}\leq C_3$")), BLUE)
+    box(ax, (5.24, 0.88), 2.05, 1.22, "Moment-norm ceiling", "\n".join((r"$\rho=\|\mathcal{M}\|$", r"$k_{\mathrm{B}}T_{\mathrm{lin}}<C_*\sqrt{\rho}$", r"$S_{\mathrm{cent}}\leq C_3$")), BLUE)
 
     arrow(ax, (2.15, 1.49), (2.64, 1.49))
     arrow(ax, (4.72, 1.49), (5.21, 1.49))
@@ -108,10 +108,11 @@ def make_bound():
     ax.set_xlim(0, 1.02)
     ax.set_ylim(0, 0.20)
     ax.set_xlabel(r"Normalized glue moment norm, $\rho/\rho_0$")
-    ax.set_ylabel(r"Normalized onset bound, $k_B T_{lin}/\sqrt{\rho_0}$")
+    ax.set_ylabel(r"Normalized onset bound, $k_{\mathrm{B}} T_{\mathrm{lin}}/\sqrt{\rho_0}$")
     ax.grid(True, color="#D8DEE5", linewidth=0.7)
     ax.set_axisbelow(True)
-    zoom = ax.inset_axes([0.12, 0.68, 0.34, 0.27])
+    ax.legend(loc="upper left", frameon=True)
+    zoom = ax.inset_axes([0.57, 0.18, 0.38, 0.32])
     x_zoom = np.linspace(0.999, 1.0, 80)
     zoom.plot(x_zoom, c3 * np.sqrt(x_zoom), color=BLUE, linewidth=2.2)
     zoom.plot(x_zoom, cstar * np.sqrt(x_zoom), color=VERMILION, linewidth=1.8, linestyle="--")

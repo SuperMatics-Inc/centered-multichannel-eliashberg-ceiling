@@ -19,7 +19,7 @@ Built `paper/main.pdf` with Tectonic 0.17.0 using `SOURCE_DATE_EPOCH=1795132800`
 The following check was run from the repository root before the local commit. It extracts theorem, lemma, proposition, corollary, and conjecture environments from the old Git `HEAD` and the revised source, removes `\label`, `\ref`, and `\eqref` commands, and normalizes whitespace:
 
 ```sh
-python -c "import pathlib,re,subprocess; bs=chr(92); old=subprocess.check_output(['git','show','HEAD:paper/main.tex'],text=True); new=pathlib.Path('paper/main.tex').read_text(encoding='utf-8'); p=re.compile(re.escape(bs)+r'begin\{(theorem|lemma|proposition|corollary|conjecture)\}.*?'+re.escape(bs)+r'end\{\1\}',re.S); label=re.escape(bs)+r'(?:label|ref|eqref)\{[^{}]*\}'; norm=lambda s: re.sub(r'\s+',' ',re.sub(label,'',s)).strip(); a=[(m.group(1),norm(m.group(0))) for m in p.finditer(old)]; b=[(m.group(1),norm(m.group(0))) for m in p.finditer(new)]; print('old',len(a),'new',len(b)); print('types old',[x[0] for x in a]); print('types new',[x[0] for x in b]); print('verbatim', 'PASS' if a==b else 'FAIL')"
+python -B -c "import pathlib,re,subprocess; bs=chr(92); old=subprocess.check_output(['git','show','HEAD:paper/main.tex'],text=True); new=pathlib.Path('paper/main.tex').read_text(encoding='utf-8'); p=re.compile(re.escape(bs)+r'begin\{(theorem|lemma|proposition|corollary|conjecture)\}.*?'+re.escape(bs)+r'end\{\1\}',re.S); label=re.escape(bs)+r'(?:label|ref|eqref)\{[^{}]*\}'; norm=lambda s: re.sub(r'\s+',' ',re.sub(label,'',s)).strip(); a=[(m.group(1),norm(m.group(0))) for m in p.finditer(old)]; b=[(m.group(1),norm(m.group(0))) for m in p.finditer(new)]; print('old',len(a),'new',len(b)); print('types old',[x[0] for x in a]); print('types new',[x[0] for x in b]); print('verbatim', 'PASS' if a==b else 'FAIL')"
 ```
 
 Output:
@@ -34,4 +34,4 @@ verbatim PASS
 ## PDF
 
 - Path: `paper/main.pdf`
-- SHA-256: `318ece00741801f4907083a4d610c02e07eee283ee8dfadb91e77b04a8ee9b43`
+- SHA-256: `07d5d20dab5fda4a66163b43346ba7758cc4e154f6d915f6fedf76955ed83f91`

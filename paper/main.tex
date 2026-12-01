@@ -3,6 +3,7 @@
 \linespread{0.97}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
+\usepackage{placeins}
 \usepackage{array}
 \usepackage[hidelinks]{hyperref}
 \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
@@ -83,8 +84,18 @@ Whether $S_{\mathrm{cent}}=C_\infty$ & Coupled centered class & open & Appendix~
 \label{tab:glance}
 \end{table}
 
+\noindent Table~\ref{tab:glance} summarizes the two bounds, the certified computation, and the open question. Figure~\ref{fig:route} sketches how the model assumptions feed into the pairwise reserve and the resulting moment-norm ceiling.
+
+
 \vspace{0.5em}
 \noindent\textbf{Reading guide.} Section~\ref{sec:setting} defines the model and states the theorem. The proof sketch and figures follow; the full analytic argument and exact certification are in Appendices~\ref{sec:reduction}--\ref{sec:repro}.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/channel-to-ceiling.pdf}
+\caption{Schematic proof route from reciprocal retarded channel coupling to the pairwise reserve and moment-norm ceiling. This is a model and argument diagram, not a diagram of an experimental material. Source: \texttt{paper/figures/generate\_figures.py}.}
+\label{fig:route}
+\end{figure}
+
 \section{Setting and main result}\label{sec:setting}
 
 \subsection{The model and its normal branch}
@@ -116,7 +127,7 @@ which follows from $s_{n,x}/w_n$ nonincreasing and $w_ns_{n,x}$ nondecreasing in
 0\le b_{m,x}\le1,\qquad \frac{b_{0,x}}{w_m}\le b_{m,x}\le w_mb_{0,x},\qquad
 w_mb_{0,x}-(w_m-1)\le b_{m,x}\le\frac{b_{0,x}+w_m-1}{w_m}.
 \end{equation}
-We use the centered class throughout, so \eqref{eq:cone} and the sharper lower envelope of Section~\ref{sec:weights} are both available. The causal class of~\cite{finiteenergy}, in which only \eqref{eq:harnack} is retained, is not treated here and its constant is not improved.
+We use the centered class throughout, so \eqref{eq:cone} and the sharper lower envelope of Appendix~\ref{sec:weights} are both available. The causal class of~\cite{finiteenergy}, in which only \eqref{eq:harnack} is retained, is not treated here and its constant is not improved.
 
 \subsection{The stability form and the onset}
 
@@ -162,23 +173,19 @@ so that temperature is itself stable by a rational margin. The strict inequality
 Neither constant is claimed exact. The exact scalar constant is $\Cinf\approx0.1827262478$ and $\Cinf\le S_{\mathrm{cent}}$ holds because the scalar case is a member of the class and its supremum over the class is exactly $\Cinf\sqrt\rho$; see~\cite{finite,predecessor}. Thus $\Cinf\le S_{\mathrm{cent}}\le\Cthree$ with $\Cthree/\Cinf-1=1.658\%$. Whether the lower end or a point strictly above it is correct is open; Section~\ref{sec:compare} states what is and is not known.
 \end{remark}
 
-We attach four labels to the statements below. \emph{Proved} means a human-reviewed analytic argument combined with exact rational arithmetic that a machine has certified and that an independent program reproduces; nothing here is formalised. \emph{Certified} means the finite exact-arithmetic statement on its own, apart from the analysis that applies it. \emph{Numerical} means floating-point evidence with no enclosure. \emph{Open} means undecided. Theorem~\ref{thm:main} and Proposition~\ref{prop:edge} are proved in this sense, the reserve of Proposition~\ref{prop:edge} is additionally certified, the scan of Section~\ref{sec:compare} is numerical, and the equality $S_{\mathrm{cent}}=\Cinf$ is open.
+We attach four labels to the statements below. \emph{Proved} means a human-reviewed analytic argument combined with exact rational arithmetic that a machine has certified and that an independent program reproduces; nothing here is formalised. \emph{Certified} means the finite exact-arithmetic statement on its own, apart from the analysis that applies it. \emph{Numerical} means floating-point evidence with no enclosure. \emph{Open} means undecided. Theorem~\ref{thm:main} and Proposition~\ref{prop:edge} are proved in this sense, the reserve of Proposition~\ref{prop:edge} is additionally certified, the scan of Appendix~\ref{sec:compare} is numerical, and the equality $S_{\mathrm{cent}}=\Cinf$ is open.
 
-\noindent\textbf{Proof sketch.} Theorem~\ref{thm:main} follows from a uniform pairwise reserve and a positive-resolvent reduction that combines all reciprocal channels. The reserve gives the supremum ceiling, while the small exact gap $9/6820$ at the reported strict constant makes the per-model statement strict without assuming that the onset varies monotonically with temperature. The derivation of the pairwise estimate is in Appendix~\ref{sec:reduction}; the rational covering is in Appendix~\ref{sec:cert}.
+\noindent\textbf{Proof sketch.} Theorem~\ref{thm:main} follows from a uniform pairwise reserve and a positive-resolvent reduction that combines all reciprocal channels. The reserve gives the supremum ceiling, while the small exact gap $9/6820$ at the reported strict constant makes the per-model statement strict without assuming that the onset varies monotonically with temperature. The derivation of the pairwise estimate begins in Appendix~\ref{sec:reduction}; the sharper weights and full analytic proof are in Appendices~\ref{sec:weights}--\ref{sec:proof}; the rational covering is in Appendix~\ref{sec:cert}. Figure~\ref{fig:bound} compares the two exact bounds as the normalized glue moment varies.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/channel-to-ceiling.pdf}
-\caption{Schematic proof route from reciprocal retarded channel coupling to the pairwise reserve and moment-norm ceiling. This is a model and argument diagram, not a diagram of an experimental material. Source: \texttt{paper/figures/generate\_figures.py}.}
-\label{fig:route}
-\end{figure}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.88\linewidth]{figures/bound-vs-rho.pdf}
 \caption{Exact formula plot of the bounds in Theorem~\ref{thm:main}: the blue solid curve is $y=C_3\sqrt{x}$ and the orange dashed curve is $y=C_*\sqrt{x}$ for $x=\rho/\rho_0\in[0.01,1]$, with $C_3=\sqrt{6811/5000}/(2\pi)$, $C_*=\sqrt{341/250}/(2\pi)$ and arbitrary fixed $\rho_0>0$. The inset expands $x\in[0.999,1]$ with the vertical scale shown. It plots the bounds, not a measurement. Source formula: \texttt{paper/main.tex}, Theorem~\ref{thm:main}; generator: \texttt{paper/figures/generate\_figures.py}.}
 \label{fig:bound}
 \end{figure}
+
+\FloatBarrier
 
 \appendix
 
@@ -226,7 +233,7 @@ All the work therefore lies in Proposition~\ref{prop:edge}. The first version of
 
 \section{The centered weight envelope}\label{sec:weights}
 
-The completion of Section~\ref{sec:proof} needs lower bounds for the tail weights in terms of the head weight, uniform over the centered class. They come from the Poisson representation \eqref{eq:weights} and the cone \eqref{eq:cone}, and they are sharper than the Harnack lines \eqref{eq:harnack}.
+The completion of Appendix~\ref{sec:proof} needs lower bounds for the tail weights in terms of the head weight, uniform over the centered class. They come from the Poisson representation \eqref{eq:weights} and the cone \eqref{eq:cone}, and they are sharper than the Harnack lines \eqref{eq:harnack}.
 
 \begin{proposition}[Poisson envelope]\label{prop:poisson}
 Let $w>1$, let $N:[0,\infty)\to[0,1]$ be measurable, and put
@@ -399,7 +406,7 @@ The right side is affine in $r$, so its minimum over the rectangle is at $r_{\rm
 \begin{equation}\label{eq:rect}
 2t_{\rm lo}(1+t_{\rm lo})\,P_XP_Y+g_{\rm lo}\ \ge\ 2 ,
 \end{equation}
-a finite rational inequality. All acceptance predicates are of this form, for closed rectangles and closed head intervals, so the covering of Section~\ref{sec:cert} certifies the continuum and not a grid of parameter points.
+a finite rational inequality. All acceptance predicates are of this form, for closed rectangles and closed head intervals, so the covering of Appendix~\ref{sec:cert} certifies the continuum and not a grid of parameter points.
 
 \subsection{Head weights and their minimisation}
 
@@ -465,7 +472,7 @@ so the printed digits follow from the rational certificate and not from a librar
 
 \emph{What the certificate covers.} It covers the finite rational inequalities: the tail row costs \eqref{eq:qred} and the cap \eqref{eq:qcap}, the completion formulas \eqref{eq:Fmk} and \eqref{eq:D0} with their signs, the breakpoints of the head envelope and the total length of the head intervals, the two covering trees with their areas and depth caps, and the three exterior comparisons including the tail sum below $7/75$. The transcript also records a SHA-256 hash for each of the two programs and for each inherited proof record on which the argument rests, so that an accidental change to a shipped input cannot pass silently, even though the programs themselves carry no internal pins.
 
-\emph{What the certificate does not cover.} It does not cover the Harnack inequalities \eqref{eq:harnack}, the width cone \eqref{eq:cone}, the Poisson envelope of Proposition~\ref{prop:poisson}, the positive-resolvent reduction of Section~\ref{sec:reduction}, or the derivation of the exterior formulas. Those are analytic statements, proved above in prose, and the programs only re-evaluate the rational comparisons that the prose leaves to arithmetic. The two programs also share the same decomposition parameters, $M=20$, the stage shares, the eight tangent points and the $43$ head intervals, and they copy the same exterior block; this is an honest limit on their independence, and it means that the certificate tests the arithmetic of the covering rather than the choice of decomposition. That choice is not certified by computation; it is fixed by the estimates of Section~\ref{sec:proof}, each of which is an explicit inequality in the text. The certificate is what makes the finite part of the argument certified rather than numerical; it is not a formalisation of the analysis, and no proof assistant is involved.
+\emph{What the certificate does not cover.} It does not cover the Harnack inequalities \eqref{eq:harnack}, the width cone \eqref{eq:cone}, the Poisson envelope of Proposition~\ref{prop:poisson}, the positive-resolvent reduction of Appendix~\ref{sec:reduction}, or the derivation of the exterior formulas. Those are analytic statements, proved above in prose, and the programs only re-evaluate the rational comparisons that the prose leaves to arithmetic. The two programs also share the same decomposition parameters, $M=20$, the stage shares, the eight tangent points and the $43$ head intervals, and they copy the same exterior block; this is an honest limit on their independence, and it means that the certificate tests the arithmetic of the covering rather than the choice of decomposition. That choice is not certified by computation; it is fixed by the estimates of Appendix~\ref{sec:proof}, each of which is an explicit inequality in the text. The certificate is what makes the finite part of the argument certified rather than numerical; it is not a formalisation of the analysis, and no proof assistant is involved.
 
 \emph{Guarded failure.} Each program carries ten deliberately corrupted runs, chosen so that each corrupts a different ingredient of the production path: the disjoint stage allocation of the bare budget, the infinite-tail cost, the difference-of-squares identity \eqref{eq:idm}, the completion denominator, an outward tangent intercept, the covering area, an unresolved depth cell, the strict reporting margin, the ratio index of the head completion, and the head divisor. Every one of the twenty must exit with status $1$ and a line beginning \texttt{REJECT} at a mathematical guard, rather than crash from a missing dependency or an argument error, and the transcript compares the observed status with the expected one and aborts otherwise. A run that times out or crashes is not counted. The purpose is narrow and worth stating: it shows that the acceptance predicates actually read the quantities they claim to read, and that a plausible arithmetic slip does not survive.
 
@@ -536,7 +543,7 @@ Whether $S_{\mathrm{cent}}=\Cinf$ or $S_{\mathrm{cent}}>\Cinf$ is open, and this
 
 A replay supplement accompanies this preprint. It contains the written proof from which this paper is drawn, together with the reserve search record, the two exact covering programs, the execution transcript with its mutation receipts, and the recorded SHA-256 hashes of the programs and of the inherited proof records. The programs use only the Python standard library; no interval package, no compiled extension and no network access are involved.
 
-From the directory holding the supplement one runs each of the two covering programs once, in Python with no arguments, and obtains exit status $0$ from each when everything passes. The primary cover must exit $0$ and print the certified covering with $367$ leaves, maximum depth $24$ and area $1$; the independent cover must exit $0$ and print $1036$ leaves, maximum depth $13$ and area $4/3$. The transcript then records ten deliberately corrupted runs of each program, each of which must exit $1$ and print a line beginning \texttt{REJECT} at a documented mathematical guard. Both base runs print the exact rational forms $\sqrt{6811/5000}/(2\pi)$ and $\sqrt{341/250}/(2\pi)$, and the transcript records the separate exact rational squared-endpoint check that certifies the decimal enclosures of Theorem~\ref{thm:main}. Everything analytic, namely Proposition~\ref{prop:poisson}, the Harnack inequalities, the width cone, the reduction of Section~\ref{sec:reduction} and the derivation of the exterior estimates, is in the proof above and not in the replay.
+From the directory holding the supplement one runs each of the two covering programs once, in Python with no arguments, and obtains exit status $0$ from each when everything passes. The primary cover must exit $0$ and print the certified covering with $367$ leaves, maximum depth $24$ and area $1$; the independent cover must exit $0$ and print $1036$ leaves, maximum depth $13$ and area $4/3$. The transcript then records ten deliberately corrupted runs of each program, each of which must exit $1$ and print a line beginning \texttt{REJECT} at a documented mathematical guard. Both base runs print the exact rational forms $\sqrt{6811/5000}/(2\pi)$ and $\sqrt{341/250}/(2\pi)$, and the transcript records the separate exact rational squared-endpoint check that certifies the decimal enclosures of Theorem~\ref{thm:main}. Everything analytic, namely Proposition~\ref{prop:poisson}, the Harnack inequalities, the width cone, the reduction of Appendix~\ref{sec:reduction} and the derivation of the exterior estimates, is in the proof above and not in the replay.
 
 \emph{Data availability.} This work uses no experimental data and no material samples. All computational evidence is the replay supplement, released as DOI \DOI{\SUPPLEMENTDOI}, which holds the two checkers, the reserve search record and the transcript with its mutation receipts and hashes; the paper record is DOI \DOI{\PAPERDOI}. The earlier results on which the argument rests are cited by DOI in the references.
 
